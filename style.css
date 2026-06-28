@@ -1,0 +1,391 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffc0c5 0%, #b6e2ff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #475569;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.12);
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
+padding: 30px;
+border-radius: 24px;
+
+border: 1px solid rgba(255, 255, 255, 0.25);
+
+box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 30px;
+
+max-width: 900px;
+width: 100%;
+}
+
+@media (min-width: 768px) {
+    .container {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+    }
+}
+
+/* Bagian Roda */
+.wheel-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.wheel-outer {
+    position: relative;
+    width: 360px;
+    height: 360px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(148, 163, 184, 0.15);
+}
+
+/* Penunjuk Roda (Panah Atas) */
+.pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 25px solid #f43f5e;
+    z-index: 10;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+canvas {
+    display: block;
+    border-radius: 50%;
+    transition: transform 5s cubic-bezier(0.1, 0.8, 0.1, 1);
+}
+
+/* Tombol Tengah */
+.spin-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background: #ffffff;
+    border: none;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 14px;
+    color: #64748b;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    user-select: none;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    letter-spacing: 0.5px;
+}
+
+.spin-btn:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    color: #ff758f;
+}
+
+.spin-btn:disabled {
+    background: #f1f5f9;
+    color: #cbd5e1;
+    cursor: not-allowed;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Bagian Kanan: Kontrol & List */
+.control-section {
+    flex: 1;
+    width: 100%;
+    max-width: 350px;
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(148, 163, 184, 0.05);
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #475569;
+    text-align: center;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 2px solid #f1f5f9;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: #fbcfe8;
+}
+
+.add-btn {
+    background: #fbcfe8;
+    color: #9d174d;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.add-btn:hover {
+    background: #f9a8d4;
+}
+
+.list-container {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    animation: fadeIn 0.3s ease;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.delete-btn:hover {
+    color: #ef4444;
+}
+
+/* Kotak Hasil */
+.result-box {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 28px;
+    color: #db2777;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Setup Kursor Kustom --- */
+body, a, button, input, select, textarea {
+    cursor: none !important; /* Menyembunyikan kursor asli bawaan laptop/HP */
+}
+
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* Supaya kursor tidak memblokir klik pada tombol di bawahnya */
+    z-index: 99999; /* Memastikan kursor selalu di atas elemen apa pun */
+}
+
+/* Titik Tengah Kursor */
+.cursor-core {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+}
+
+/* Aura Cahaya Kursor */
+.cursor-glow {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #c690ff;
+    background: rgba(56, 189, 248, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px rgba(204, 93, 255, 0.6);
+    /* Transisi halus saat membesar/berubah warna */
+    transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+                height 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+                background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* --- Efek Saat Hover Elemen Interaktif --- */
+.custom-cursor.is-hovered .cursor-glow {
+    width: 70px;
+    height: 70px;
+    border-color: #f472b6; /* Berubah jadi warna pink pastel pastel */
+    background: rgba(244, 114, 182, 0.2);
+    box-shadow: 0 0 30px rgba(244, 114, 182, 0.8);
+}
+
+.custom-cursor.is-hovered .cursor-core {
+    transform: translate(-50%, -50%) scale(0.5); /* Titik tengah mengecil pas aura membesar */
+}
+
+/* --- Efek Partikel Ledakan --- */
+.cursor-particle {
+    position: fixed;
+    pointer-events: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    z-index: 100000;
+    animation: cursor-explode 2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes cursor-explode {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0);
+        opacity: 0;
+    }
+}
+
+/* --- Loading Screen Container --- */
+.loading-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #fef1f2 0%, #e0f2fe 100%); /* Latar pastel */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999; /* Di atas kursor dan elemen apapun */
+    opacity: 1;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Class untuk menghilangkan loading screen */
+.loading-container.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loading-wrapper {
+    text-align: center;
+    color: #475569;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+}
+
+/* --- Spinner Animasi Pastel --- */
+.pastel-spinner {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    margin: 0 auto 24px auto;
+    animation: spinner-rotate 2.0s infinite linear;
+}
+
+.dot1, .dot2 {
+    width: 60%;
+    height: 60%;
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    background-color: #fbcfe8; /* Pink Pastel */
+    border-radius: 100%;
+    animation: spinner-bounce 2.0s infinite ease-in-out;
+    box-shadow: 0 0 15px rgba(251, 207, 232, 0.6);
+}
+
+.dot2 {
+    top: auto;
+    bottom: 0;
+    background-color: #a0c4ff; /* Biru Pastel */
+    animation-delay: -1.0s;
+    box-shadow: 0 0 15px rgba(160, 196, 255, 0.6);
+}
+
+/* --- Teks & Animasi Muncul Lemot --- */
+.loading-wrapper h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.hidden-text {
+    font-size: 14px;
+    color: #94a3b8;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.5s ease, max-height 0.5s ease;
+}
+
+.hidden-text.show {
+    opacity: 1;
+    max-height: 40px;
+    margin-top: 10px;
+}
+
+/* --- Keyframes Animasi --- */
+@keyframes spinner-rotate { 
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spinner-bounce {
+    0%, 100% { transform: scale(0.0); }
+    50% { transform: scale(1.0); }
+}

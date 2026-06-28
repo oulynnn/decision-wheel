@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Wheel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="wheel.png">
+</head>
+
+<body>
+
+<div id="loading-screen" class="loading-container">
+    <div class="loading-wrapper">
+        <div class="pastel-spinner">
+            <div class="dot1"></div>
+            <div class="dot2"></div>
+        </div>
+        <h3 id="loading-text">Menyiapkan halaman... </h3>
+        <p id="slow-internet-text" class="hidden-text">mohon tunggu sebentar yaaa...</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="wheel-section">
+        <div class="pointer"></div>
+        <div class="wheel-outer">
+            <canvas id="wheel" width="340" height="340"></canvas>
+            <button id="spinBtn" class="spin-btn">PUTAR</button>
+        </div>
+        <div id="result" class="result-box"></div>
+    </div>
+
+    <div class="control-section">
+        <h2>Pilihan Kamu ✨</h2>
+        <div class="input-group">
+            <input type="text" id="itemInput" placeholder="Ketik pilihan di sini..." maxlength="15">
+            <button id="addBtn" class="add-btn">Tambah</button>
+        </div>
+        <div id="listContainer" class="list-container"></div>
+    </div>
+</div>
+
+<div class="custom-cursor">
+    <div class="cursor-core"></div>
+    <div class="cursor-glow"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
